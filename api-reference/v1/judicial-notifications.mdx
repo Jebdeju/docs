@@ -1,0 +1,64 @@
+---
+title: 'Judicial-notifications API'
+description: 'API endpoints for managing judicial-notifications'
+---
+
+## Overview
+
+The Judicial-notifications API provides endpoints for managing judicial-notifications resources.
+
+**Available endpoints:**
+- **POST**: 2 endpoints
+- **GET**: 3 endpoints
+- **PATCH**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="POST /judicial-notifications/{id..."
+    icon="plus"
+    openapi="POST /judicial-notifications/{id}/process"
+  />
+  <Card
+    title="GET /judicial-notifications/{id}"
+    icon="list"
+    openapi="GET /judicial-notifications/{id}"
+  />
+  <Card
+    title="PATCH /judicial-notifications/{id}"
+    icon="edit"
+    openapi="PATCH /judicial-notifications/{id}"
+  />
+  <Card
+    title="GET /judicial-notifications/{id..."
+    icon="list"
+    openapi="GET /judicial-notifications/{id}/summary"
+  />
+  <Card
+    title="GET /judicial-notifications"
+    icon="list"
+    openapi="GET /judicial-notifications"
+  />
+  <Card
+    title="POST /judicial-notifications"
+    icon="plus"
+    openapi="POST /judicial-notifications"
+  />
+</CardGroup>
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

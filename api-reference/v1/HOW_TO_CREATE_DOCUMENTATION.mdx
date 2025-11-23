@@ -1,0 +1,509 @@
+---
+title: 'How to Create v1 Endpoint Documentation'
+description: 'Complete guide for creating and maintaining API endpoint documentation using Mintlify'
+---
+
+This guide explains how to create and maintain API endpoint documentation for the Salatan API v1 using Mintlify.
+
+<Info>
+  **Quick Start**: The Salatan API v1 documentation is **automatically generated** from the OpenAPI specification. All endpoints, request/response schemas, and interactive playground are auto-generated - no manual MDX files needed!
+</Info>
+
+## Overview
+
+The Salatan API v1 documentation uses **Mintlify**, a modern documentation platform that supports:
+- **OpenAPI Specification** for API endpoint definitions
+- **Automatic API reference generation** - All endpoints auto-generated from OpenAPI spec
+- **Interactive API playground** - Test endpoints directly in the documentation (like Swagger UI)
+- **MDX** (Markdown + JSX) for custom documentation pages
+
+## Two Approaches
+
+### ✅ Recommended: Auto-Generation (Current Setup)
+
+**All endpoints are automatically generated** from `docs/api-reference/v1/openapi.json`. This means:
+- ✅ All endpoints appear automatically
+- ✅ Request/response schemas are auto-generated
+- ✅ Interactive API playground for testing
+- ✅ Always in sync with your OpenAPI spec
+- ✅ Shareable and public-ready
+
+**No manual work needed** - just keep your OpenAPI spec updated!
+
+### Manual MDX Files (Optional)
+
+You can also create custom MDX files for additional documentation, guides, or custom pages. This is useful for:
+- Custom introduction pages
+- Usage guides
+- Examples and tutorials
+- Additional context beyond the API spec
+
+## Prerequisites
+
+1. **Mintlify CLI** installed globally:
+   ```bash
+   npm i -g mint
+   ```
+
+2. **OpenAPI Specification** file at `docs/api-reference/v1/openapi.json`
+
+3. **Understanding of MDX syntax** and Mintlify components
+
+## Documentation Structure
+
+### File Location
+
+All v1 endpoint documentation files are located in:
+```
+docs/api-reference/v1/
+```
+
+### File Naming Convention
+
+- Use kebab-case: `resource-name.mdx`
+- Match the resource name from your API routes
+- Examples: `contracts.mdx`, `document-templates.mdx`, `leads.mdx`
+
+## Auto-Generation Setup (Current)
+
+The documentation is configured in `docs/docs.json`:
+
+```json
+{
+  "openapi": "api-reference/v1/openapi.json",
+  "api": {
+    "playground": {
+      "display": "interactive"
+    },
+    "examples": {
+      "languages": ["curl", "javascript", "python"],
+      "defaults": "required",
+      "prefill": true
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "v1 API Reference",
+            "openapi": "api-reference/v1/openapi.json"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+This configuration:
+1. **Auto-generates all endpoints** from the OpenAPI spec
+2. **Creates interactive API playground** for testing
+3. **Groups endpoints by tags** (auth, contracts, documents, etc.)
+4. **Shows request/response schemas** automatically
+5. **Generates code examples** in multiple languages
+
+### How It Works
+
+1. **OpenAPI Spec** (`docs/api-reference/v1/openapi.json`) contains all endpoint definitions
+2. **Mintlify reads the spec** and auto-generates documentation pages
+3. **Each endpoint gets its own page** with:
+   - Request parameters (path, query, body)
+   - Response schemas
+   - Interactive playground
+   - Code examples
+4. **Endpoints are grouped by tags** defined in the OpenAPI spec
+
+### Making It Shareable/Public
+
+The documentation is automatically shareable when deployed:
+
+1. **Deploy to Mintlify**: Connect your GitHub repo to Mintlify dashboard
+2. **Public URL**: Mintlify provides a public URL (e.g., `https://docs.salatan.com`)
+3. **Auto-updates**: Every push to your repo auto-updates the documentation
+4. **No authentication needed**: Documentation is publicly accessible
+5. **Interactive Playground**: Users can test API endpoints directly in the browser (like Swagger UI)
+
+### Maintaining the OpenAPI Spec
+
+To keep documentation up-to-date:
+
+1. **Update `openapi.json`** when you add/modify endpoints
+2. **Use tags** to group endpoints (e.g., `"tags": ["auth"]`, `"tags": ["contracts"]`)
+3. **Include descriptions** for all endpoints, parameters, and responses
+4. **Define response schemas** in `components/schemas` for reusability
+5. **Set security requirements** - Already configured with `bearerAuth`
+
+**Example**: When adding a new endpoint:
+
+```json
+{
+  "paths": {
+    "/new-resource": {
+      "get": {
+        "summary": "List New Resources",
+        "description": "Get a list of new resources",
+        "operationId": "get_new_resource",
+        "tags": ["new-resource"],
+        "security": [{"bearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+The documentation will **automatically update** with the new endpoint!
+
+## Manual MDX Approach (Optional)
+
+If you want to create custom documentation pages alongside the auto-generated API reference:
+
+## Step-by-Step Guide for Manual Pages
+
+### Step 1: Identify Your Endpoints
+
+First, identify all endpoints for your resource. Check your route files in `src/app/api/v1/[resource]/`:
+
+- `route.ts` - Main resource endpoints (GET list, POST create)
+- `[id]/route.ts` - Resource-specific endpoints (GET, PATCH, DELETE)
+- Sub-resource folders - Additional endpoints (e.g., `/leads/{id}/notes`)
+
+### Step 2: Ensure OpenAPI Specification
+
+Your endpoints must be defined in `docs/api-reference/v1/openapi.json`. Each endpoint should have:
+
+```json
+{
+  "paths": {
+    "/resource/{id}": {
+      "get": {
+        "summary": "Get Resource",
+        "description": "Get resource by ID",
+        "operationId": "get_resource_id",
+        "tags": ["resource"],
+        "parameters": [...],
+        "responses": {...}
+      }
+    }
+  }
+}
+```
+
+**Important**: The OpenAPI spec must be up-to-date with your actual API routes.
+
+### Step 3: Create the MDX Documentation File
+
+Create a new `.mdx` file in `docs/api-reference/v1/` with the following structure:
+
+#### Frontmatter
+
+```mdx
+---
+title: 'Resource Name API'
+description: 'API endpoints for managing resource name'
+---
+```
+
+#### Overview Section
+
+```mdx
+## Overview
+
+The Resource Name API provides endpoints for managing resource name resources.
+
+**Available endpoints:**
+- **GET**: X endpoints
+- **PATCH**: X endpoints
+- **POST**: X endpoints
+- **DELETE**: X endpoints
+```
+
+#### CardGroup with Endpoints
+
+Use `<CardGroup>` to display all endpoints in a grid layout:
+
+```mdx
+<CardGroup cols={2}>
+  <Card
+    title="GET /resource/{id}"
+    icon="list"
+    openapi="GET /resource/{id}"
+  />
+  <Card
+    title="PATCH /resource/{id}"
+    icon="edit"
+    openapi="PATCH /resource/{id}"
+  />
+  <Card
+    title="GET /resource"
+    icon="list"
+    openapi="GET /resource"
+  />
+  <Card
+    title="POST /resource"
+    icon="plus"
+    openapi="POST /resource"
+  />
+</CardGroup>
+```
+
+**Card Component Properties:**
+- `title`: Display name for the endpoint
+- `icon`: Icon name (see Mintlify icon library)
+- `openapi`: **Required** - References the OpenAPI endpoint in format `"METHOD /path"`
+
+**Common Icons:**
+- `list` - For GET endpoints
+- `edit` - For PATCH/PUT endpoints
+- `plus` - For POST endpoints
+- `trash` - For DELETE endpoints
+
+#### Standard Sections
+
+Add these sections to every resource documentation:
+
+```mdx
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.
+```
+
+### Step 4: Update Navigation
+
+Add your new documentation page to `docs/docs.json` in the navigation section:
+
+```json
+{
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "v1 Endpoints",
+            "pages": [
+              "api-reference/v1/introduction",
+              "api-reference/v1/your-resource"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### Step 5: Preview Locally
+
+Run the Mintlify dev server to preview your documentation:
+
+```bash
+cd docs
+mint dev
+```
+
+Visit `http://localhost:3000` to see your documentation.
+
+## Complete Example
+
+Here's a complete example for a `contracts.mdx` file:
+
+```mdx
+---
+title: 'Contracts API'
+description: 'API endpoints for managing contracts'
+---
+
+## Overview
+
+The Contracts API provides endpoints for managing contracts resources.
+
+**Available endpoints:**
+- **GET**: 2 endpoints
+- **PATCH**: 1 endpoint
+- **POST**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /contracts/{id}"
+    icon="list"
+    openapi="GET /contracts/{id}"
+  />
+  <Card
+    title="PATCH /contracts/{id}"
+    icon="edit"
+    openapi="PATCH /contracts/{id}"
+  />
+  <Card
+    title="GET /contracts"
+    icon="list"
+    openapi="GET /contracts"
+  />
+  <Card
+    title="POST /contracts"
+    icon="plus"
+    openapi="POST /contracts"
+  />
+</CardGroup>
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.
+```
+
+## Advanced Patterns
+
+### Sub-resources
+
+For endpoints with sub-resources (e.g., `/leads/{id}/notes`), include them in the CardGroup:
+
+```mdx
+<Card
+  title="GET /leads/{id}/notes"
+  icon="list"
+  openapi="GET /leads/{id}/notes"
+/>
+```
+
+### Custom Endpoints
+
+For custom endpoints (e.g., `/documents/generate`), use descriptive titles:
+
+```mdx
+<Card
+  title="POST /documents/generate"
+  icon="plus"
+  openapi="POST /documents/generate"
+/>
+```
+
+### Multiple Endpoints per Resource
+
+If you have many endpoints, organize them logically:
+
+```mdx
+## Core Endpoints
+
+<CardGroup cols={2}>
+  <!-- Main CRUD endpoints -->
+</CardGroup>
+
+## Sub-resource Endpoints
+
+<CardGroup cols={2}>
+  <!-- Sub-resource endpoints -->
+</CardGroup>
+```
+
+## OpenAPI Specification Format
+
+The `openapi` prop in Card components must match exactly with the OpenAPI spec:
+
+- **Format**: `"METHOD /path"`
+- **Path parameters**: Use `{id}` format (e.g., `/resource/{id}`)
+- **Case sensitive**: Must match exactly
+
+Example OpenAPI path:
+```json
+"/contracts/{id}": {
+  "get": { ... }
+}
+```
+
+Card reference:
+```mdx
+<Card openapi="GET /contracts/{id}" />
+```
+
+## Common Issues and Solutions
+
+### Issue: Endpoint not showing in documentation
+
+**Solution**: 
+1. Verify the endpoint exists in `openapi.json`
+2. Check the `openapi` prop matches exactly (method + path)
+3. Ensure the OpenAPI spec is valid JSON
+
+### Issue: Card not clickable
+
+**Solution**: 
+- Verify the OpenAPI spec includes the endpoint
+- Check that the path format matches (e.g., `/resource/{id}` not `/resource/:id`)
+
+### Issue: Documentation not updating
+
+**Solution**:
+1. Restart the Mintlify dev server: `mint dev`
+2. Clear cache: Delete `~/.mintlify` folder
+3. Update CLI: `npm i -g mint@latest`
+
+## Best Practices
+
+1. **Keep OpenAPI spec updated**: Always update `openapi.json` when adding new endpoints
+2. **Use consistent naming**: Match resource names across routes, OpenAPI spec, and MDX files
+3. **Count endpoints accurately**: Update the endpoint count in the Overview section
+4. **Use appropriate icons**: Choose icons that match the HTTP method
+5. **Link to introduction**: Always reference the API Introduction for response format details
+6. **Test locally**: Always preview documentation locally before committing
+
+## Resources
+
+- [Mintlify Documentation](https://mintlify.com/docs)
+- [OpenAPI Specification](https://swagger.io/specification/)
+- [MDX Documentation](https://mdxjs.com/)
+- [Mintlify Components](https://mintlify.com/docs/components/overview)
+
+## Checklist
+
+Before committing documentation:
+
+- [ ] All endpoints are listed in the CardGroup
+- [ ] Endpoint counts in Overview are accurate
+- [ ] All endpoints exist in `openapi.json`
+- [ ] `openapi` props match OpenAPI spec exactly
+- [ ] Navigation updated in `docs.json`
+- [ ] Documentation previews correctly with `mint dev`
+- [ ] Standard sections (Auth, Base URL, Response Format) are included
+- [ ] No broken links or references
+

@@ -1,0 +1,101 @@
+---
+title: 'Forms API'
+description: 'API endpoints for managing forms'
+---
+
+## Overview
+
+The Forms API provides endpoints for managing forms resources.
+
+**Available endpoints:**
+- **GET**: 4 endpoints
+- **POST**: 2 endpoints
+- **PATCH**: 1 endpoint
+- **DELETE**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /forms"
+    icon="list"
+    openapi="GET /forms"
+  />
+  <Card
+    title="GET /forms/{id}"
+    icon="list"
+    openapi="GET /forms/{id}"
+  />
+  <Card
+    title="POST /forms"
+    icon="plus"
+    openapi="POST /forms"
+  />
+  <Card
+    title="PATCH /forms/{id}"
+    icon="edit"
+    openapi="PATCH /forms/{id}"
+  />
+  <Card
+    title="DELETE /forms/{id}"
+    icon="trash"
+    openapi="DELETE /forms/{id}"
+  />
+  <Card
+    title="GET /forms/{id}/submissions"
+    icon="list"
+    openapi="GET /forms/{id}/submissions"
+  />
+  <Card
+    title="GET /forms/{id}/stats"
+    icon="list"
+    openapi="GET /forms/{id}/stats"
+  />
+  <Card
+    title="POST /forms/submit/{code}"
+    icon="plus"
+    openapi="POST /forms/submit/{code}"
+  />
+</CardGroup>
+
+## Pagination
+
+The following endpoints support pagination with the following query parameters:
+
+- `page` (integer, default: 1) - Page number
+- `per_page` (integer, default: 20, max: 100) - Number of items per page
+
+**Paginated endpoints:**
+- `GET /forms`
+- `GET /forms/{id}/submissions`
+
+All list endpoints return pagination metadata in the response:
+
+```json
+{
+  "success": true,
+  "data": [...],
+  "meta": {
+    "page": 1,
+    "per_page": 20,
+    "total": 100,
+    "total_pages": 5
+  }
+}
+```
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

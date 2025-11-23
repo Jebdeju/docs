@@ -1,0 +1,96 @@
+---
+title: 'Creditors API'
+description: 'API endpoints for managing creditors'
+---
+
+## Overview
+
+The Creditors API provides endpoints for managing creditors resources.
+
+**Available endpoints:**
+- **GET**: 3 endpoints
+- **POST**: 2 endpoints
+- **PATCH**: 1 endpoint
+- **DELETE**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /creditors"
+    icon="list"
+    openapi="GET /creditors"
+  />
+  <Card
+    title="GET /creditors/{id}"
+    icon="list"
+    openapi="GET /creditors/{id}"
+  />
+  <Card
+    title="POST /creditors"
+    icon="plus"
+    openapi="POST /creditors"
+  />
+  <Card
+    title="POST /creditors/import"
+    icon="plus"
+    openapi="POST /creditors/import"
+  />
+  <Card
+    title="PATCH /creditors/{id}"
+    icon="edit"
+    openapi="PATCH /creditors/{id}"
+  />
+  <Card
+    title="DELETE /creditors/{id}"
+    icon="trash"
+    openapi="DELETE /creditors/{id}"
+  />
+  <Card
+    title="GET /creditors/list"
+    icon="list"
+    openapi="GET /creditors/list"
+  />
+</CardGroup>
+
+## Pagination
+
+The following endpoints support pagination with the following query parameters:
+
+- `page` (integer, default: 1) - Page number
+- `per_page` (integer, default: 20, max: 100) - Number of items per page
+
+**Paginated endpoints:**
+- `GET /creditors`
+- `GET /creditors/list`
+
+All list endpoints return pagination metadata in the response:
+
+```json
+{
+  "success": true,
+  "data": [...],
+  "meta": {
+    "page": 1,
+    "per_page": 20,
+    "total": 100,
+    "total_pages": 5
+  }
+}
+```
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

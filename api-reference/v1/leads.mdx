@@ -1,0 +1,134 @@
+---
+title: 'Leads API'
+description: 'API endpoints for managing leads'
+---
+
+## Overview
+
+The Leads API provides endpoints for managing leads resources.
+
+**Available endpoints:**
+- **GET**: 6 endpoints
+- **POST**: 4 endpoints
+- **PATCH**: 3 endpoints
+- **DELETE**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /leads"
+    icon="list"
+    openapi="GET /leads"
+  />
+  <Card
+    title="GET /leads/{id}"
+    icon="list"
+    openapi="GET /leads/{id}"
+  />
+  <Card
+    title="POST /leads"
+    icon="plus"
+    openapi="POST /leads"
+  />
+  <Card
+    title="POST /leads/bulk"
+    icon="plus"
+    openapi="POST /leads/bulk"
+  />
+  <Card
+    title="POST /leads/import"
+    icon="plus"
+    openapi="POST /leads/import"
+  />
+  <Card
+    title="PATCH /leads/{id}"
+    icon="edit"
+    openapi="PATCH /leads/{id}"
+  />
+  <Card
+    title="DELETE /leads/{id}"
+    icon="trash"
+    openapi="DELETE /leads/{id}"
+  />
+  <Card
+    title="GET /leads/{id}/activities"
+    icon="list"
+    openapi="GET /leads/{id}/activities"
+  />
+  <Card
+    title="GET /leads/{id}/documents"
+    icon="list"
+    openapi="GET /leads/{id}/documents"
+  />
+  <Card
+    title="GET /leads/{id}/notes"
+    icon="list"
+    openapi="GET /leads/{id}/notes"
+  />
+  <Card
+    title="POST /leads/{id}/notes"
+    icon="plus"
+    openapi="POST /leads/{id}/notes"
+  />
+  <Card
+    title="GET /leads/{id}/tasks"
+    icon="list"
+    openapi="GET /leads/{id}/tasks"
+  />
+  <Card
+    title="PATCH /leads/{id}/assign"
+    icon="edit"
+    openapi="PATCH /leads/{id}/assign"
+  />
+  <Card
+    title="PATCH /leads/{id}/phase"
+    icon="edit"
+    openapi="PATCH /leads/{id}/phase"
+  />
+</CardGroup>
+
+## Pagination
+
+The following endpoints support pagination with the following query parameters:
+
+- `page` (integer, default: 1) - Page number
+- `per_page` (integer, default: 20, max: 100) - Number of items per page
+
+**Paginated endpoints:**
+- `GET /leads`
+- `GET /leads/{id}/activities`
+- `GET /leads/{id}/documents`
+- `GET /leads/{id}/notes`
+- `GET /leads/{id}/tasks`
+
+All list endpoints return pagination metadata in the response:
+
+```json
+{
+  "success": true,
+  "data": [...],
+  "meta": {
+    "page": 1,
+    "per_page": 20,
+    "total": 100,
+    "total_pages": 5
+  }
+}
+```
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

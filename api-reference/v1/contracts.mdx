@@ -1,0 +1,54 @@
+---
+title: 'Contracts API'
+description: 'API endpoints for managing contracts'
+---
+
+## Overview
+
+The Contracts API provides endpoints for managing contracts resources.
+
+**Available endpoints:**
+- **GET**: 2 endpoints
+- **PATCH**: 1 endpoint
+- **POST**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /contracts/{id}"
+    icon="list"
+    openapi="GET /contracts/{id}"
+  />
+  <Card
+    title="PATCH /contracts/{id}"
+    icon="edit"
+    openapi="PATCH /contracts/{id}"
+  />
+  <Card
+    title="GET /contracts"
+    icon="list"
+    openapi="GET /contracts"
+  />
+  <Card
+    title="POST /contracts"
+    icon="plus"
+    openapi="POST /contracts"
+  />
+</CardGroup>
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

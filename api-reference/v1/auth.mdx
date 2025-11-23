@@ -1,0 +1,87 @@
+---
+title: 'Auth API'
+description: 'API endpoints for managing auth'
+---
+
+## Overview
+
+The Auth API provides endpoints for managing auth resources.
+
+**Available endpoints:**
+- **GET**: 2 endpoints
+- **POST**: 2 endpoints
+- **PATCH**: 1 endpoint
+- **DELETE**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /auth/verify"
+    icon="list"
+    openapi="GET /auth/verify"
+  />
+  <Card
+    title="POST /auth/refresh"
+    icon="plus"
+    openapi="POST /auth/refresh"
+  />
+  <Card
+    title="GET /auth/api-key"
+    icon="list"
+    openapi="GET /auth/api-key"
+  />
+  <Card
+    title="POST /auth/api-key"
+    icon="plus"
+    openapi="POST /auth/api-key"
+  />
+  <Card
+    title="PATCH /auth/api-key/{id}"
+    icon="edit"
+    openapi="PATCH /auth/api-key/{id}"
+  />
+  <Card
+    title="DELETE /auth/api-key/{id}"
+    icon="trash"
+    openapi="DELETE /auth/api-key/{id}"
+  />
+</CardGroup>
+
+## Pagination
+
+The `GET /auth/api-key` endpoint supports pagination with the following query parameters:
+
+- `page` (integer, default: 1) - Page number
+- `per_page` (integer, default: 20, max: 100) - Number of items per page
+
+All list endpoints return pagination metadata in the response:
+
+```json
+{
+  "success": true,
+  "data": [...],
+  "meta": {
+    "page": 1,
+    "per_page": 20,
+    "total": 100,
+    "total_pages": 5
+  }
+}
+```
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

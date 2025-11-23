@@ -1,0 +1,82 @@
+---
+title: 'Payments API'
+description: 'API endpoints for managing payments'
+---
+
+## Overview
+
+The Payments API provides endpoints for managing payments resources.
+
+**Available endpoints:**
+- **GET**: 2 endpoints
+- **POST**: 1 endpoint
+- **PATCH**: 1 endpoint
+- **DELETE**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /payments"
+    icon="list"
+    openapi="GET /payments"
+  />
+  <Card
+    title="GET /payments/{id}"
+    icon="list"
+    openapi="GET /payments/{id}"
+  />
+  <Card
+    title="POST /payments"
+    icon="plus"
+    openapi="POST /payments"
+  />
+  <Card
+    title="PATCH /payments/{id}"
+    icon="edit"
+    openapi="PATCH /payments/{id}"
+  />
+  <Card
+    title="DELETE /payments/{id}"
+    icon="trash"
+    openapi="DELETE /payments/{id}"
+  />
+</CardGroup>
+
+## Pagination
+
+The `GET /payments` endpoint supports pagination with the following query parameters:
+
+- `page` (integer, default: 1) - Page number
+- `per_page` (integer, default: 20, max: 100) - Number of items per page
+
+All list endpoints return pagination metadata in the response:
+
+```json
+{
+  "success": true,
+  "data": [...],
+  "meta": {
+    "page": 1,
+    "per_page": 20,
+    "total": 100,
+    "total_pages": 5
+  }
+}
+```
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

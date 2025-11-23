@@ -1,0 +1,60 @@
+---
+title: 'Commercial-phases API'
+description: 'API endpoints for managing commercial-phases'
+---
+
+## Overview
+
+The Commercial-phases API provides endpoints for managing commercial-phases resources.
+
+**Available endpoints:**
+- **PATCH**: 2 endpoints
+- **DELETE**: 1 endpoint
+- **GET**: 1 endpoint
+- **POST**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="PATCH /commercial-phases/{id}"
+    icon="edit"
+    openapi="PATCH /commercial-phases/{id}"
+  />
+  <Card
+    title="DELETE /commercial-phases/{id}"
+    icon="trash"
+    openapi="DELETE /commercial-phases/{id}"
+  />
+  <Card
+    title="PATCH /commercial-phases/order"
+    icon="edit"
+    openapi="PATCH /commercial-phases/order"
+  />
+  <Card
+    title="GET /commercial-phases"
+    icon="list"
+    openapi="GET /commercial-phases"
+  />
+  <Card
+    title="POST /commercial-phases"
+    icon="plus"
+    openapi="POST /commercial-phases"
+  />
+</CardGroup>
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

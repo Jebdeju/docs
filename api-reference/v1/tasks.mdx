@@ -1,0 +1,92 @@
+---
+title: 'Tasks API'
+description: 'API endpoints for managing tasks'
+---
+
+## Overview
+
+The Tasks API provides endpoints for managing tasks resources.
+
+**Available endpoints:**
+- **GET**: 2 endpoints
+- **POST**: 1 endpoint
+- **PATCH**: 3 endpoints
+- **DELETE**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /tasks"
+    icon="list"
+    openapi="GET /tasks"
+  />
+  <Card
+    title="GET /tasks/{id}"
+    icon="list"
+    openapi="GET /tasks/{id}"
+  />
+  <Card
+    title="POST /tasks"
+    icon="plus"
+    openapi="POST /tasks"
+  />
+  <Card
+    title="PATCH /tasks/{id}"
+    icon="edit"
+    openapi="PATCH /tasks/{id}"
+  />
+  <Card
+    title="DELETE /tasks/{id}"
+    icon="trash"
+    openapi="DELETE /tasks/{id}"
+  />
+  <Card
+    title="PATCH /tasks/{id}/assign"
+    icon="edit"
+    openapi="PATCH /tasks/{id}/assign"
+  />
+  <Card
+    title="PATCH /tasks/{id}/complete"
+    icon="edit"
+    openapi="PATCH /tasks/{id}/complete"
+  />
+</CardGroup>
+
+## Pagination
+
+The `GET /tasks` endpoint supports pagination with the following query parameters:
+
+- `page` (integer, default: 1) - Page number
+- `per_page` (integer, default: 20, max: 100) - Number of items per page
+
+All list endpoints return pagination metadata in the response:
+
+```json
+{
+  "success": true,
+  "data": [...],
+  "meta": {
+    "page": 1,
+    "per_page": 20,
+    "total": 100,
+    "total_pages": 5
+  }
+}
+```
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

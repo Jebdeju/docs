@@ -1,0 +1,116 @@
+---
+title: 'Expedientes API'
+description: 'API endpoints for managing expedientes (cases)'
+---
+
+## Overview
+
+The Expedientes API provides endpoints for managing legal cases (expedientes) and their associated data. Endpoints are organized into functional groups for easier navigation.
+
+**Available endpoints:**
+- **GET**: 12 endpoints
+- **POST**: 6 endpoints
+- **PATCH**: 5 endpoints
+- **DELETE**: 1 endpoint
+
+## Organization
+
+The Expedientes API is organized into the following functional groups:
+
+1. **Core Expedientes** - Basic CRUD operations
+2. **Client Information** - Personal data management
+3. **Financial Data** - Income and expenses
+4. **Creditors & Assets** - Financial entities and assets
+5. **Documents & Files** - File management
+6. **Activities & Notes** - Activity tracking and notes
+7. **Phases** - Case workflow management
+8. **Viability Study** - Study data and responses
+
+## Core CRUD Operations
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /expedientes"
+    icon="list"
+    openapi="GET /expedientes"
+  />
+  <Card
+    title="GET /expedientes/{id}"
+    icon="list"
+    openapi="GET /expedientes/{id}"
+  />
+  <Card
+    title="POST /expedientes"
+    icon="plus"
+    openapi="POST /expedientes"
+  />
+  <Card
+    title="PATCH /expedientes/{id}"
+    icon="edit"
+    openapi="PATCH /expedientes/{id}"
+  />
+  <Card
+    title="DELETE /expedientes/{id}"
+    icon="trash"
+    openapi="DELETE /expedientes/{id}"
+  />
+</CardGroup>
+
+<Info>
+  For sub-resource endpoints, see the organized groups in the navigation sidebar:
+  - **Expedientes - Client Info** - Personal data endpoints
+  - **Expedientes - Financial** - Income data endpoints
+  - **Expedientes - Creditors & Assets** - Creditors and assets endpoints
+  - **Expedientes - Documents** - Documents and files endpoints
+  - **Expedientes - Activities** - Activities and notes endpoints
+  - **Expedientes - Phases** - Phase management endpoints
+  - **Expedientes - Study** - Viability study endpoints
+</Info>
+
+## Pagination
+
+The following endpoints support pagination with the following query parameters:
+
+- `page` (integer, default: 1) - Page number
+- `per_page` (integer, default: 20, max: 100) - Number of items per page
+
+**Paginated endpoints:**
+- `GET /expedientes`
+- `GET /expedientes/{id}/activities`
+- `GET /expedientes/{id}/documents`
+- `GET /expedientes/{id}/files`
+- `GET /expedientes/{id}/notes`
+
+All list endpoints return pagination metadata in the response:
+
+```json
+{
+  "success": true,
+  "data": [...],
+  "meta": {
+    "page": 1,
+    "per_page": 20,
+    "total": 100,
+    "total_pages": 5
+  }
+}
+```
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.
+

@@ -1,0 +1,59 @@
+---
+title: 'Installments API'
+description: 'API endpoints for managing installments'
+---
+
+## Overview
+
+The Installments API provides endpoints for managing installments resources.
+
+**Available endpoints:**
+- **PATCH**: 1 endpoint
+- **GET**: 3 endpoints
+- **POST**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="PATCH /installments/{id}"
+    icon="edit"
+    openapi="PATCH /installments/{id}"
+  />
+  <Card
+    title="GET /installments/overdue"
+    icon="list"
+    openapi="GET /installments/overdue"
+  />
+  <Card
+    title="GET /installments/pending"
+    icon="list"
+    openapi="GET /installments/pending"
+  />
+  <Card
+    title="GET /installments"
+    icon="list"
+    openapi="GET /installments"
+  />
+  <Card
+    title="POST /installments"
+    icon="plus"
+    openapi="POST /installments"
+  />
+</CardGroup>
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

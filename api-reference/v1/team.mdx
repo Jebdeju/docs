@@ -1,0 +1,90 @@
+---
+title: 'Team API'
+description: 'API endpoints for managing team'
+---
+
+## Overview
+
+The Team API provides endpoints for managing team resources.
+
+**Available endpoints:**
+- **GET**: 6 endpoints
+- **POST**: 2 endpoints
+- **DELETE**: 1 endpoint
+- **PATCH**: 2 endpoints
+
+<CardGroup cols={2}>
+  <Card
+    title="GET /team/documents/{id}/files"
+    icon="list"
+    openapi="GET /team/documents/{id}/files"
+  />
+  <Card
+    title="GET /team/documents"
+    icon="list"
+    openapi="GET /team/documents"
+  />
+  <Card
+    title="POST /team/documents"
+    icon="plus"
+    openapi="POST /team/documents"
+  />
+  <Card
+    title="DELETE /team/invitations/{id}"
+    icon="trash"
+    openapi="DELETE /team/invitations/{id}"
+  />
+  <Card
+    title="GET /team/invitations"
+    icon="list"
+    openapi="GET /team/invitations"
+  />
+  <Card
+    title="POST /team/invitations"
+    icon="plus"
+    openapi="POST /team/invitations"
+  />
+  <Card
+    title="GET /team/members/{id}"
+    icon="list"
+    openapi="GET /team/members/{id}"
+  />
+  <Card
+    title="PATCH /team/members/{id}"
+    icon="edit"
+    openapi="PATCH /team/members/{id}"
+  />
+  <Card
+    title="GET /team/members"
+    icon="list"
+    openapi="GET /team/members"
+  />
+  <Card
+    title="GET /team"
+    icon="list"
+    openapi="GET /team"
+  />
+  <Card
+    title="PATCH /team"
+    icon="edit"
+    openapi="PATCH /team"
+  />
+</CardGroup>
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.

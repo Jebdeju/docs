@@ -1,0 +1,55 @@
+---
+title: 'Case-statuses API'
+description: 'API endpoints for managing case-statuses'
+---
+
+## Overview
+
+The Case-statuses API provides endpoints for managing case-statuses resources.
+
+**Available endpoints:**
+- **PATCH**: 1 endpoint
+- **DELETE**: 1 endpoint
+- **GET**: 1 endpoint
+- **POST**: 1 endpoint
+
+<CardGroup cols={2}>
+  <Card
+    title="PATCH /case-statuses/{id}"
+    icon="edit"
+    openapi="PATCH /case-statuses/{id}"
+  />
+  <Card
+    title="DELETE /case-statuses/{id}"
+    icon="trash"
+    openapi="DELETE /case-statuses/{id}"
+  />
+  <Card
+    title="GET /case-statuses"
+    icon="list"
+    openapi="GET /case-statuses"
+  />
+  <Card
+    title="POST /case-statuses"
+    icon="plus"
+    openapi="POST /case-statuses"
+  />
+</CardGroup>
+
+## Authentication
+
+All endpoints require Bearer token authentication.
+
+```bash
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Base URL
+
+```bash
+https://api.salatan.com/api/v1
+```
+
+## Response Format
+
+All endpoints return standardized responses. See the [API Introduction](/api-reference/v1/introduction) for details.
